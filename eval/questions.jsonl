@@ -1,0 +1,20 @@
+{"question": "How much does the MacBook Pro 16 cost?", "expected": ["ontology"]}
+{"question": "Which company manufactures the Galaxy S24 and what is its country of origin?", "expected": ["ontology"]}
+{"question": "Which products belong to the Mid Range price tier?", "expected": ["ontology"]}
+{"question": "What did Customer Maksym order and how did he pay?", "expected": ["ontology"]}
+{"question": "What is the price range of the Premium Range tier?", "expected": ["ontology", "eshop_terms_and_return_policy.pdf"]}
+{"question": "Which products cost less than 600 EUR?", "expected": ["ontology"]}
+{"question": "How many days does a consumer have to withdraw from a distance contract?", "expected": ["eu_consumer_rights_directive_2011_83.pdf", "eshop_terms_and_return_policy.pdf"]}
+{"question": "Who pays the cost of returning the goods after a withdrawal?", "expected": ["eu_consumer_rights_directive_2011_83.pdf", "eshop_terms_and_return_policy.pdf"]}
+{"question": "For how long is the seller liable for a lack of conformity of goods?", "expected": ["eu_sale_of_goods_directive_2019_771.pdf", "eshop_terms_and_return_policy.pdf"]}
+{"question": "What is the right to erasure ('right to be forgotten')?", "expected": ["eu_gdpr_2016_679.pdf"]}
+{"question": "When is user consent required for storing cookies?", "expected": ["eu_eprivacy_directive_2002_58.pdf", "eshop_terms_and_return_policy.pdf"]}
+{"question": "What must a shop indicate when it announces a price reduction?", "expected": ["eu_omnibus_directive_2019_2161.pdf", "eshop_terms_and_return_policy.pdf"]}
+{"question": "How much recycled content is used in the 16-inch MacBook Pro?", "expected": ["apple_macbook_pro_16_environmental_report_2023.pdf"]}
+{"question": "What is the carbon footprint of the iPhone 15 Pro?", "expected": ["apple_iphone_15_pro_environmental_report_2023.pdf"]}
+{"question": "What are Nike's targets for reducing carbon emissions?", "expected": ["nike_impact_report_fy21_executive_summary.pdf"]}
+{"question": "Which payment methods does the shop accept?", "expected": ["eshop_terms_and_return_policy.pdf"]}
+{"question": "Is delivery free and how long does it take?", "expected": ["eshop_terms_and_return_policy.pdf"]}
+{"question": "Скільки коштує iPhone 15 Pro і хто його виробник?", "expected": ["ontology"]}
+{"question": "Do kedy musí obchod vrátiť peniaze po odstúpení od zmluvy?", "expected": ["eu_consumer_rights_directive_2011_83.pdf", "eshop_terms_and_return_policy.pdf"]}
+{"question": "What is the weather in Bratislava today?", "expected": []}

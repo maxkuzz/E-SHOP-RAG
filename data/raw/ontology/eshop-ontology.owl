@@ -1,0 +1,1009 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#"
+     xml:base="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:eshop-ontology="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#belongsToCategory -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#belongsToCategory">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Manufacturer"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Product_Category"/>
+        <rdfs:comment>Виробник працює в категорії товарів</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#belongsToPriceTier -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#belongsToPriceTier">
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Featured_Products"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Manufacturer"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Price_Tier"/>
+        <rdfs:comment>Товар/виробник належить до цінового сегмента</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#containsItem -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#containsItem">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Order"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Featured_Products"/>
+        <rdfs:comment>Замовлення містить товар</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#containsManufacturer -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#containsManufacturer">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Price_Tier"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Manufacturer"/>
+        <rdfs:comment>Ціновий сегмент містить виробника</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#containsProduct -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#containsProduct">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Price_Tier"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Featured_Products"/>
+        <rdfs:comment>Ціновий сегмент містить товар</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#exampleOfManufacturer -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#exampleOfManufacturer">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#manufacturesProductType"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Product_Category"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Manufacturer"/>
+        <rdfs:comment>Приклад виробника для категорії</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#exampleOfProduct -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#exampleOfProduct">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#isProductType"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Product_Category"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Featured_Products"/>
+        <rdfs:comment>Приклад товару для категорії</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#hasManufacturer -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#hasManufacturer">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#isManufacturerOf"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Featured_Products"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Manufacturer"/>
+        <rdfs:comment>Товар має виробника</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#isManufacturerOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#isManufacturerOf">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Manufacturer"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Featured_Products"/>
+        <rdfs:comment>Виробник виготовляє товар</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#isProductType -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#isProductType">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Featured_Products"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Product_Category"/>
+        <rdfs:comment>Товар належить до типу (категорії)</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#manufacturesProductType -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#manufacturesProductType">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Manufacturer"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Product_Category"/>
+        <rdfs:comment>Виробник виготовляє тип товарів</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#paidWith -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#paidWith">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Order"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Payment_Method"/>
+        <rdfs:comment>Замовлення оплачене способом оплати</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#placesOrder -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#placesOrder">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Customer"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Order"/>
+        <rdfs:comment>Клієнт робить замовлення</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#countryOfOrigin -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#countryOfOrigin">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#price -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#price">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#rating -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#rating">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#releaseYear -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#releaseYear">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#AirPods_Max -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#AirPods_Max">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Featured_Products"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#belongsToPriceTier"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Mid_Range"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#hasManufacturer"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Apple"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#isProductType"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Audio"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#countryOfOrigin"/>
+                <owl:hasValue>USA</owl:hasValue>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#price"/>
+                <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">549</owl:hasValue>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Apple -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Apple">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Manufacturer"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#belongsToCategory"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Electronics"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#belongsToPriceTier"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Premium_Range"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#isManufacturerOf"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#AirPods_Max"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#isManufacturerOf"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#MacBook_Pro_16"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#isManufacturerOf"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#iPhone_15_Pro"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#manufacturesProductType"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Laptops"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Audio -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Audio">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Electronics"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#exampleOfManufacturer"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Apple"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#exampleOfProduct"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#AirPods_Max"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Budget_Range -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Budget_Range">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#price"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</xsd:minInclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#price"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</xsd:maxExclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Low_Cost_Tier"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#containsManufacturer"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Nike"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#containsProduct"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Nike_Air_Max"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Clothing -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Clothing">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Product_Category"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Customer -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Customer">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#placesOrder"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Order"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Electronics -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Electronics">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Product_Category"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Featured_Products -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Featured_Products"/>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Footwear -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Footwear">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Clothing"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#exampleOfManufacturer"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Nike"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#exampleOfProduct"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Nike_Air_Max"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Shirts"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Galaxy_S24 -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Galaxy_S24">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Featured_Products"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#belongsToPriceTier"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Mid_Range"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#hasManufacturer"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Samsung"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#isProductType"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Smartphones"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#countryOfOrigin"/>
+                <owl:hasValue>South Korea</owl:hasValue>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#price"/>
+                <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">899</owl:hasValue>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Home_Appliance -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Home_Appliance">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Product_Category"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#exampleOfManufacturer"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Samsung"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Laptops -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Laptops">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Electronics"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#exampleOfManufacturer"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Apple"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#exampleOfProduct"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#MacBook_Pro_16"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Low_Cost_Tier -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Low_Cost_Tier">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Price_Tier"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Mainstream_Tier"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#MacBook_Pro_16 -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#MacBook_Pro_16">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Featured_Products"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#belongsToPriceTier"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Premium_Range"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#hasManufacturer"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Apple"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#isProductType"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Laptops"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#countryOfOrigin"/>
+                <owl:hasValue>USA</owl:hasValue>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#price"/>
+                <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2499</owl:hasValue>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Mainstream_Tier -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Mainstream_Tier">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Price_Tier"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Manufacturer -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Manufacturer"/>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Mid_Range -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Mid_Range">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#price"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</xsd:minInclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#price"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1000</xsd:maxExclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Mainstream_Tier"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#containsManufacturer"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Samsung"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#containsProduct"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Galaxy_S24"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Nike -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Nike">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Manufacturer"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#belongsToCategory"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Clothing"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#belongsToPriceTier"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Budget_Range"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#isManufacturerOf"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Nike_Air_Max"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#manufacturesProductType"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Footwear"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Nike_Air_Max -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Nike_Air_Max">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Featured_Products"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#belongsToPriceTier"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Budget_Range"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#hasManufacturer"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Nike"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#isProductType"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Footwear"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#countryOfOrigin"/>
+                <owl:hasValue>Vietnam</owl:hasValue>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#price"/>
+                <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">85</owl:hasValue>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Order -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Order">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#containsItem"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Featured_Products"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#paidWith"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Payment_Method"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Pants -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Pants">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Clothing"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#exampleOfManufacturer"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Nike"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Shirts"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Payment_Method -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Payment_Method"/>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Premium_Range -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Premium_Range">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#price"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1000</xsd:minInclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#price"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5000</xsd:maxExclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Mainstream_Tier"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#containsManufacturer"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Apple"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#containsProduct"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#MacBook_Pro_16"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Price_Tier -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Price_Tier"/>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Product_Category -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Product_Category"/>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Samsung -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Samsung">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Manufacturer"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#belongsToCategory"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Electronics"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#belongsToPriceTier"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Mid_Range"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#isManufacturerOf"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Galaxy_S24"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#manufacturesProductType"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Home_Appliance"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#manufacturesProductType"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Smartphones"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Shirts -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Shirts">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Clothing"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#exampleOfManufacturer"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Nike"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Smartphones -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Smartphones">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Electronics"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#exampleOfManufacturer"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Samsung"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#exampleOfProduct"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Galaxy_S24"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Sony -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Sony">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Manufacturer"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#belongsToCategory"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Electronics"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#belongsToPriceTier"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Mid_Range"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#manufacturesProductType"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Audio"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#iPhone_15_Pro -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#iPhone_15_Pro">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Featured_Products"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#belongsToPriceTier"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Premium_Range"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#hasManufacturer"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Apple"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#isProductType"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Smartphones"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#countryOfOrigin"/>
+                <owl:hasValue>USA</owl:hasValue>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#price"/>
+                <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1199</owl:hasValue>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Card_Payment -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Card_Payment">
+        <rdf:type rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Payment_Method"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Customer_Maksym -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Customer_Maksym">
+        <rdf:type rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Customer"/>
+        <placesOrder rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Order_001"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#MacBook_Pro_16_Item -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#MacBook_Pro_16_Item">
+        <rdf:type rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#MacBook_Pro_16"/>
+        <rating rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.8</rating>
+        <releaseYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</releaseYear>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Order_001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Order_001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Order"/>
+        <containsItem rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#MacBook_Pro_16_Item"/>
+        <paidWith rdf:resource="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Card_Payment"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Audio"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Laptops"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Smartphones"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Budget_Range"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Mid_Range"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Premium_Range"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Clothing"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Electronics"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/eshop/ontologies/2026/eshop-ontology#Home_Appliance"/>
+        </owl:members>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.13) https://github.com/owlcs/owlapi -->
+
